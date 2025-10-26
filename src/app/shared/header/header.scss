@@ -1,0 +1,207 @@
+/*---------------------------------------------
+  VARIABLES
+---------------------------------------------*/
+$primary-color: #ea8016;
+$secondary-color: #ff6161;
+$text-color: #333;
+$text-color-light: #666;
+$border-color: #e0e0e0;
+$background-color: #ffffff;
+$header-height-desktop: 70px;
+$container-width: 1200px;
+$breakpoint-desktop: 992px;
+
+
+@mixin transition($property: all, $duration: 0.3s, $ease: ease) {
+    transition: $property $duration $ease;
+}
+
+/*---------------------------------------------
+  HEADER STYLES
+---------------------------------------------*/
+.header {
+    background-color: hsla(30, 83%, 50%, 0.027);
+    // width: 100%;
+    padding: 0 1rem;
+}
+
+
+.container {
+    max-width: $container-width;
+    margin: 0 auto;
+}
+
+/*---------------------------------------------
+  HEADER PART (Main Flex Container)
+---------------------------------------------*/
+.header-part {
+    display: flex;
+    flex-wrap: wrap; // Allow items to wrap on mobile
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem; // Spacing between wrapped items on mobile
+}
+
+/*---------------------------------------------
+  LOGO
+---------------------------------------------*/
+.logo {
+    order: 1;
+
+    h1 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: $text-color;
+        cursor: pointer;
+
+        span {
+            color: $primary-color;
+        }
+    }
+}
+
+/*---------------------------------------------
+  NAVIGATION
+---------------------------------------------*/
+.nav {
+    order: 4;
+    flex-basis: 100%;
+    text-align: center;
+
+    .nav-link {
+        display: inline-block;
+        padding: 0.5rem 0.75rem;
+        margin: 0 0.25rem;
+        text-decoration: none;
+        color: $text-color-light;
+        font-weight: 500;
+        position: relative;
+        @include transition(color);
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: $primary-color;
+            @include transition(width);
+        }
+
+        &:hover {
+            color: $text-color;
+
+            &::after {
+                width: 100%;
+            }
+        }
+
+        // Active state
+        &.active {
+            color: $primary-color;
+            font-weight: 600;
+
+            &::after {
+                width: 100%;
+            }
+        }
+    }
+}
+
+/*---------------------------------------------
+  SEARCH BAR
+---------------------------------------------*/
+.search-bar {
+    order: 3;
+    flex-basis: 100%;
+
+    input[type="text"] {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        border: 1px solid $border-color;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        @include transition(border-color, box-shadow);
+
+        &::placeholder {
+            color: #aaa;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+        }
+    }
+}
+
+/*---------------------------------------------
+  CART ICON
+---------------------------------------------*/
+.cart-icon {
+    order: 2;
+    position: relative;
+    cursor: pointer;
+
+    .fa-shopping-cart {
+        font-size: 1.3rem;
+        color: $text-color;
+        @include transition(color);
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -10px;
+        right: -12px;
+        background-color: $secondary-color;
+        color: #fff;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 1;
+        border: 2px solid $background-color;
+    }
+
+    &:hover {
+        .fa-shopping-cart {
+            color: $primary-color;
+        }
+    }
+}
+
+/*---------------------------------------------
+  DESKTOP STYLES (Breakpoint)
+---------------------------------------------*/
+@media (min-width: $breakpoint-desktop) {
+    .header-part {
+        flex-wrap: nowrap;
+        min-height: $header-height-desktop;
+        gap: 5rem;
+    }
+
+    .logo,
+    .nav,
+    .search-bar,
+    .cart-icon {
+        order: 0;
+        flex-basis: auto;
+    }
+
+    .nav {
+        flex-grow: 1;
+        text-align: left;
+        margin-left: 1.5rem;
+    }
+
+    .search-bar {
+        width: 300px;
+    }
+}
